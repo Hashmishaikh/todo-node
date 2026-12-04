@@ -4,6 +4,7 @@ import cors from 'cors';
 import connectDB from './config/db.js';
 import todoRoutes from './routes/todoRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import movieRoutes from './routes/movieRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 // Load environment variables
@@ -62,6 +63,7 @@ app.get('/', (req, res) => {
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/todos', todoRoutes);
+app.use('/api/movies', movieRoutes);
 
 // Error Handling Middleware
 app.use(notFound);

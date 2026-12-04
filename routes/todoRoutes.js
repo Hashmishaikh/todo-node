@@ -1,4 +1,5 @@
 import express from 'express';
+import { protect } from '../middleware/authMiddleware.js';
 import {
   getTodos,
   getTodoById,
@@ -9,6 +10,8 @@ import {
 } from '../controllers/todoController.js';
 
 const router = express.Router();
+
+router.use(protect);
 
 router.route('/')
   .get(getTodos)
