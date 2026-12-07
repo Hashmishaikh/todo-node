@@ -67,7 +67,15 @@ export const signup = async (req, res, next) => {
       password: hashedPassword,
     });
 
-    await sendVerificationEmail(user, req);
+    try {
+      await sendVerificationEmail(user, req);
+    } catch (emailError) {
+      console.error('Failed to send verification email:', emailError);
+      return res.status(500).json({
+        success: false,
+        message: 'User registered, but failed to send verification email. Please try logging in to resend.',
+      });
+    }
 
     res.status(201).json({
       success: true,
@@ -127,7 +135,15 @@ export const login = async (req, res, next) => {
 
     const user = await User.findOne({ email: email.toLowerCase() });
     if (!user.isVerified) {
+      try {
       await sendVerificationEmail(user, req);
+    } catch (emailError) {
+      console.error('Failed to send verification email:', emailError);
+      return res.status(500).json({
+        success: false,
+        message: 'User registered, but failed to send verification email. Please try logging in to resend.',
+      });
+    }
       return res.status(403).json({
         success: false,
         message: 'Please verify your email before logging in. A new verification email has been sent.',
