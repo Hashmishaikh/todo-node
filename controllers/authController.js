@@ -18,7 +18,7 @@ const sendVerificationEmail = async (user, req) => {
   user.verificationTokenExpires = new Date(Date.now() + 24 * 60 * 60 * 1000);
   await user.save();
 
-  const baseUrl = process.env.BASE_URL || `${req.protocol}://${req.get('host')}`;
+  const baseUrl = process.env.FRONTEND_URL;
   const verificationUrl = `${baseUrl}/api/auth/verify-email/${verificationToken}`;
 
   await sendEmail({
